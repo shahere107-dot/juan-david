@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leyendas y Cuentos de Bolivia</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <div id="pantalla-login">
+        <div class="login-card">
+            <img src="Logo.png" alt="Logo Bolivia" style="width: 80px; margin-bottom: 10px;"> 
+            <h2>BIENVENIDOS A LEYENDAS DE BOLIVIA</h2>
+            
+            <div class="input-group">
+                <label>1.- NOMBRE COMPLETO:</label>
+                <input type="text" id="login-nombre" placeholder="Escribe tu nombre aquí...">
+            </div>
+            
+            <div class="input-group">
+                <label>2.- CORREO ELECTRÓNICO:</label>
+                <input type="email" id="login-correo" placeholder="ejemplo@correo.com">
+            </div>
+            
+            <div class="input-group">
+                <label>3.- CONTRASEÑA:</label>
+                <input type="password" id="login-pass" placeholder="********">
+            </div>
+            
+            <button onclick="iniciarSesion()" class="btn-ingresar">INGRESAR AL PORTAL</button>
+        </div>
+    </div>
+
+    <div id="menu-lateral">
+        <div class="perfil-usuario">
+            <button onclick="toggleMenu()" class="btn-cerrar-menu">✖</button>
+            <div class="avatar">👤</div>
+            <h4 id="perfil-nombre">Usuario</h4>
+            <p id="perfil-correo"></p>
+        </div>
+        <hr>
+        <nav class="nav-historial">
+            <h3>HISTORIAL DE LECTURA</h3>
+            <ul id="lista-historial">
+                <li class="vacio">Aún no has leído leyendas</li>
+            </ul>
+        </nav>
+        <button onclick="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+    </div>
+
+    <header class="header-principal">
+        <div class="header-izquierdo">
+            <button class="btn-hamburguesa" onclick="toggleMenu()">☰ Menú Principal</button>
+        </div>
+        
+        <div class="header-centro">
+            <h1>Leyendas y Cuentos de Bolivia</h1>
+        </div>
+
+        <div class="header-derecho">
+            <div class="saludo-superior">
+                <span id="txt-saludo" style="font-weight: bold; text-transform: uppercase;"></span><br>
+                <span id="txt-fecha" style="font-size: 0.85em; opacity: 0.9;"></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="seccion-buscador">
+        <div class="buscador">
+            <input type="text" placeholder="Buscar leyenda...">
+            <button class="btn-buscar">Buscar</button>
+        </div>
+        <button onclick="cerrarLibro()" class="btn-volver-galeria" id="btn-volver-superior">
+            ← Volver a la Galería
+        </button>
+    </section>
+
+    <main id="contenedor-portadas">
+        <div class="libro-card" onclick="abrirLibro('santa-cruz')">
+            <img src="santacruz.png" alt="Santa Cruz">
+            <div class="libro-info">
+                <h3>Leyendas de Santa Cruz</h3>
+                <button class="btn-abrir-libro">Abrir Libro</button>
+            </div>
+        </div>
+
+        <div class="libro-card" onclick="abrirLibro('la-paz')">
+            <img src="lapaz.png" alt="La Paz">
+            <div class="libro-info">
+                <h3>Leyendas de La Paz</h3>
+                <button class="btn-abrir-libro">Abrir Libro</button>
+            </div>
+        </div>
+
+        <div class="libro-card" onclick="abrirLibro('potosi')">
+            <img src="potosi.png" alt="Potosí">
+            <div class="libro-info">
+                <h3>Leyendas de Potosí</h3>
+                <button class="btn-abrir-libro">Abrir Libro</button>
+            </div>
+        </div>
+        
+        <div class="libro-card" onclick="abrirLibro('cochabamba')">
+            <img src="cochabamba.png" alt="Cochabamba">
+            <div class="libro-info">
+                <h3>Leyendas de Cochabamba</h3>
+                <button class="btn-abrir-libro">Abrir Libro</button>
+            </div>
+        </div>
+
+        <div class="libro-card" onclick="abrirLibro('tarija')">
+            <img src="tarija.png" alt="Tarija">
+            <div class="libro-info">
+                <h3>Leyendas de Tarija</h3>
+                <button class="btn-abrir-libro">Abrir Libro</button>
+            </div>
+        </div>
+
+        <div class="libro-card" onclick="abrirLibro('beni')">
+            <img src="beni.png" alt="Beni">
+            <div class="libro-info">
+                <h3>Leyendas de Beni</h3>
+                <button class="btn-abrir-libro">Abrir Libro</button>
+            </div>
+        </div>
+    </main>
+
+    <section id="contenidoLibro" style="display: none;">
+        <div id="grupo-santa-cruz" class="seccion-leyendas">
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-duende')">
+                <img src="duende.jpeg" alt="El Duende">
+                <div class="libro-info">
+                    <h2>El Duende</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-guajojo')">
+                <img src="guajojo.jpeg" alt="El Guajojo">
+                <div class="libro-info">
+                    <h2>El Guajojo</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-viudita')">
+                <img src="viudita.png" alt="La Viudita">
+                <div class="libro-info">
+                    <h2>La Viudita</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-carreton')">
+                <img src="carreton.png" alt="El Carreton De La Otra Vida">
+                <div class="libro-info">
+                    <h2>El Carrenton De La Otra Vida</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-jichi')">
+                <img src="jichi.png" alt="La Jichi">
+                <div class="libro-info">
+                    <h2>El Jichi</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-mojon')">
+                <img src="mojon.png" alt="El Mojon Con Cara">
+                <div class="libro-info">
+                    <h2>El Mojon Con Cara</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-rostro')">
+                <img src="rostro.png" alt="El Rostro">
+                <div class="libro-info">
+                    <h2>El Rostro</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-silbaco')">
+                <img src="silbaco.png" alt="El Silbaco">
+                <div class="libro-info">
+                    <h2>El Silbaco</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-casa')">
+                <img src="casa.png" alt="La Casa Santa">
+                <div class="libro-info">
+                    <h2>La Casa Santa</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-toborochi')">
+                <img src="toborochi.png" alt="El Toborochi">
+                <div class="libro-info">
+                    <h2>EL Toborochi</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-poncho')">
+                <img src="poncho.png" alt="El Poncho Rojo Del Diablo">
+                <div class="libro-info">
+                    <h2>El Poncho Rojo Del Diablo</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-curiosa')">
+                <img src="curiosa.png" alt="La Curiosa">
+                <div class="libro-info">
+                    <h2>La Curiosa</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-guitarrista')">
+                <img src="guitarrista.png" alt="El Guitarrista Y El Diablo">
+                <div class="libro-info">
+                    <h2>El Guitarrista Y El Diablo</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+        </div>
+        <div id="grupo-la-paz" class="seccion-leyendas" style="display: none;">
+    
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-quilaquila')">
+                <img src="quilaquila.png" alt="El Duende de Quilaquila">
+                <div class="libro-info">
+                    <h2>El Duende de Quilaquila</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-chola')">
+                <img src="chola.png" alt="La Chola Descalza">
+                <div class="libro-info">
+                   <h2>La Chola Descalza</h2>
+                   <button class="btn-historia">Abrir Historia</button>
+                </div>
+            </article>
+
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-ekeko')">
+                <img src="ekeko.png" alt="El Ekeko">
+                <div class="libro-info">
+                    <h2>El Ekeko</h2>
+                 <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+
+        </div>
+        <div id="grupo-potosi" class="seccion-leyendas" style="display: none;">
+    
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-vueltas')">
+                <img src="vueltas.png" alt="la Calle de las Siete Vueltas">
+                <div class="libro-info">
+                    <h2>La Calle de las Siete Vueltas</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-cerro')">
+                <img src="cerro.png" alt="El Tío del Cerro Rico">
+                <div class="libro-info">
+                    <h2>El Tío del Cerro Rico</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-quijarro')">
+                <img src="quijarro.png" alt="los Títulos de Nobleza Calle Quijarro">
+                <div class="libro-info">
+                    <h2>los Títulos de Nobleza Calle Quijarro</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+
+        </div>
+        <div id="grupo-cochabamba" class="seccion-leyendas" style="display: none;">
+    
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-urkupiña')">
+                <img src="urkupiña.png" alt="La Virgen de Urkupiña Quillacollo">
+                <div class="libro-info">
+                    <h2>La Virgen de Urkupiña Quillacollo</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-nieve')">
+                <img src="nieve.png" alt="El Guardián de Nieve La Leyenda del Tunari">
+                <div class="libro-info">
+                    <h2>El Guardián de Nieve La Leyenda del Tunari</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-susurro')">
+                <img src="susurro.png" alt="El Susurro de las Ruedas El Carretón de la Otra Vida">
+                <div class="libro-info">
+                    <h2>El Susurro de las Ruedas El Carretón de la Otra Vida</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+        </div>
+        <div id="grupo-tarija" class="seccion-leyendas" style="display: none;">
+    
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-moto')">
+                <img src="moto.png" alt="El Moto Méndez y el Tapado de la Victoria">
+                <div class="libro-info">
+                    <h2>El Moto Méndez y el Tapado de la Victoria</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-quebrada')">
+                <img src="quebrada.png" alt="El Mozo y la Quebrada del Infiernillo">
+                <div class="libro-info">
+                    <h2>El Mozo y la Quebrada del Infiernillo</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-niña')">
+                <img src="niña.png" alt="La Niña y el Milagro de la Virgen de Chaguaya">
+                <div class="libro-info">
+                    <h2>La Niña y el Milagro de la Virgen de Chaguaya</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+        </div>
+        <div id="grupo-beni" class="seccion-leyendas" style="display: none;">
+    
+            <article class="leyenda-vertical" onclick="toggleLeyenda('texto-gigante')">
+                <img src="gigante.png" alt="El Mapinguarí: El Gigante de la Selva">
+                <div class="libro-info">
+                    <h2>El Mapinguarí: El Gigante de la Selva</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-delfin')">
+                <img src="delfin.png" alt="El Delfín Rosado (El Boto)">
+                <div class="libro-info">
+                    <h2>El Delfín Rosado El Boto</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+           <article class="leyenda-vertical" onclick="toggleLeyenda('texto-guardian1')">
+                <img src="guardian1.png" alt="El Jichi: El Guardián de las Aguas">
+                <div class="libro-info">
+                    <h2>El Jichi: El Guardián de las Aguas</h2>
+                    <button class="btn-historia">Abrir Historia</button>
+               </div>
+           </article>
+        </div>
+        
+    </section>
+
+    <div id="texto-duende" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL DUENDE</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda del Duende de Musurita Hace muchos años, en una zona antigua llamada Musurita, cerca de Santa Cruz de la Sierra, los vecinos comenzar
+                    on a contar historias sobre un duende que aparecía en los montes y caminos solitarios. Decían que el duende era muy pequeño, como un niño, pero
+                    con un aspecto extraño: Usaba sombrero grande Tenía cabello largo Vestía ropa antigua Y muchas veces silbaba o hacía ruidos para llamar
+                    la atención A quién se aparecí Según la leyenda, el duende de Musurita se aparecía principalmente a los niños y a las jóvenes. Cuando los veía solos,
+                    empezaba a hacer cosas extrañas: Les silbaba desde los árbole Les dejaba flores o frutas A veces imitaba voces de familiares para que lo siguieran
+                    Pero los abuelos advertían que no se debía responder ni seguirlo, porque podía hacer perder a las personas en el monte. Lo que contaban
+                    los vecinos Muchos habitantes de Musurita aseguraban haber visto: Una figura pequeña corriendo entre los árboles Sombras que se movían por
+                    la noche Silbidos cuando no había nadie cerca Incluso decían que algunos niños volvían a casa con dulces o monedas que nadie sabía de dónde habían salido. 
+                    Cómo lo evitaban Las personas mayores tenían varias creencias para ahuyentar al duende: No dejar solos a los niños al atardecer Rezar o persignarse 
+                    Poner cruces o imágenes religiosas en la casa El mensaje de la leyenda Como muchas leyendas antiguas, esta historia también tenía un propósito:
+                    enseñar a los niños a no alejarse solos de su casa ni hablar con extraños. Por eso la historia del Duende de Musurita sigue contándose hoy en día 
+                    como parte de los cuentos y leyendas de Santa Cruz. 
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-duende')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-guajojo" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Guajojo</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda del Guajojó
+                    En los montes y bosques del oriente de Bolivia, especialmente en las zonas cercanas a Santa Cruz de la Sierra, se cuenta desde hace mucho tiempo la triste historia del Guajojó, una de las leyendas más conocidas de los cuentos y tradiciones del lugar.
+                    Según la leyenda, hace muchos años vivía una joven muy hermosa que se enamoró de un muchacho humilde de su pueblo. Los dos se querían mucho y soñaban con vivir juntos para siempre. Sin embargo, el padre de la joven era un poderoso brujo o chamán de la comunidad, y no estaba de acuerdo con esa relación.
+                    El padre pensaba que el joven no era digno de su hija, por lo que decidió impedir el amor entre ellos. Un día llevó al muchacho al monte con engaños y allí lo mató para que nunca más volviera a ver a su hija.
+                    Cuando la joven descubrió lo que había hecho su padre, sintió un dolor tan grande que comenzó a llorar desconsoladamente. El brujo, al darse cuenta de que su hija nunca olvidaría a su amado, decidió castigarla utilizando su poder.
+                    Entonces la transformó en un ave nocturna para que viviera para siempre en el bosque. Desde ese momento la joven se convirtió en el Guajojó, un pájaro que canta por las noches con un sonido triste y profundo.
+                    Dicen que su canto es el lamento de la joven que sigue llorando por el amor que le fue arrebatado. Por eso, cuando en la noche se escucha el sonido del Guajojó en los montes, muchas personas recuerdan esta antigua historia de amor, dolor y castigo.
+                    Con el paso del tiempo, la leyenda del Guajojó se ha convertido en una de las historias más representativas de las tradiciones del oriente boliviano, y su canto todavía se escucha en los bosques durante las noches silenciosas.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-guajojo')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-viudita" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Viudita</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda de La Viudita
+                    Hace muchos años, en los pueblos antiguos de Santa Cruz de la Sierra en Bolivia, las personas contaban una historia que causaba mucho miedo cuando llegaba la noche: la historia de La Viudita.
+                    Según la leyenda, La Viudita es el espíritu de una mujer que aparece en los caminos solitarios durante la noche. Siempre viste de negro, como si estuviera de luto, y cubre su rostro con un velo para que nadie pueda verlo claramente.
+                    Muchas personas dicen que se aparece especialmente a los hombres que caminan solos por calles oscuras o caminos alejados del pueblo. Cuando la ven por primera vez, parece una mujer muy elegante y tranquila. A veces incluso pide ayuda o dice que está perdida.
+                    Algunos hombres, al verla sola, se acercaban para ayudarla o acompañarla. Pero cuando caminaban a su lado y trataban de ver su rostro, descubrían algo aterrador: su cara era horrible o parecía una calavera. En ese momento La Viudita soltaba una risa espantosa que dejaba paralizadas a las personas del miedo.
+                    Después de eso desaparecía de repente en la oscuridad, dejando a la persona confundida y asustada.
+                    Los abuelos contaban esta historia para advertir que no se debía caminar solo por la noche ni confiar en extraños que aparezcan en lugares solitarios.
+                    Con el paso del tiempo, la historia de La Viudita se convirtió en una de las leyendas más conocidas del oriente boliviano. Hasta hoy muchas personas aseguran haber visto una figura vestida de negro caminando en silencio por las calles oscuras, y dicen que podría ser La Viudita que todavía aparece en las noches de Santa Cruz.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-viudita')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-carreton" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Carreton De La Otra Vida</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda del Carretón de la otra vida
+                    Hace muchos años, en los antiguos pueblos de Santa Cruz de la Sierra en Bolivia, las personas contaban una historia que causaba temor cuando llegaba la medianoche. Era la leyenda del Carretón de la otra vida.
+                    Según cuentan los abuelos, en las noches más silenciosas se podía escuchar a lo lejos el ruido de un carretón que avanzaba lentamente por las calles. Se oía el rechinar de las ruedas de madera y el sonido de cadenas arrastrándose por el suelo. Sin embargo, cuando alguien salía a mirar, muchas veces no veía a nadie.
+                    Las personas que lograban verlo decían que se trataba de un carretón viejo, oscuro y misterioso que parecía moverse solo en medio de la noche. Algunos afirmaban que era conducido por una figura extraña, parecida a la muerte, que llevaba las almas de los difuntos.
+                    El sonido del carretón era inconfundible. Primero se escuchaba el crujido de las ruedas, luego el golpeteo de los cascos de los animales que lo jalaban, y finalmente un ruido de cadenas que hacía estremecer a cualquiera que lo oyera.
+                    Los abuelos aconsejaban que cuando se escuchara el Carretón de la otra vida nadie debía salir de su casa ni mirar por las ventanas, porque decían que quien lo veía podía enfermar gravemente o incluso morir poco tiempo después.
+                    Por esa razón, cuando en los pueblos se escuchaban esos sonidos extraños durante la madrugada, las personas preferían quedarse en silencio dentro de sus casas y rezar hasta que el ruido desapareciera.
+                    Con el paso de los años, esta historia se convirtió en una de las leyendas más conocidas del oriente boliviano. Incluso hoy en día algunas personas aseguran que en noches muy oscuras todavía se puede escuchar, a lo lejos, el inquietante sonido del Carretón de la otra vida recorriendo las calles en silencio.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-carreton')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-jichi" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Jichi</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda del Jichi
+                    En las antiguas comunidades del oriente de Bolivia, especialmente en los alrededores de Santa Cruz de la Sierra, existe una leyenda muy conocida llamada el Jichi. Esta historia ha sido contada por generaciones y forma parte de las tradiciones y creencias de los pueblos de la región.
+                    Según la leyenda, el Jichi es un espíritu o ser protector del agua. Vive en lugares donde hay lagunas, ríos o pozos, y su misión es cuidar el agua para que nunca falte en la comunidad.
+                    Muchas personas describen al Jichi como una criatura parecida a una gran serpiente o a un animal del agua. Dicen que su cuerpo es largo y brillante, y que puede moverse fácilmente dentro de las lagunas o entre la vegetación cercana al agua.
+                    Los antiguos habitantes creían que cuando una comunidad respetaba la naturaleza y cuidaba el agua, el Jichi permanecía en ese lugar y mantenía las fuentes de agua llenas. Pero si las personas ensuciaban el agua o dañaban el lugar donde vivía, el Jichi se marchaba.
+                    Cuando el Jichi abandonaba una laguna o un pozo, el agua comenzaba a secarse poco a poco. Por eso los abuelos enseñaban a los niños a respetar la naturaleza y a no contaminar el agua.
+                    Algunas personas cuentan que en ciertas noches tranquilas se puede ver algo moverse dentro del agua o escuchar sonidos extraños cerca de las lagunas. Muchos creen que podría ser el Jichi vigilando su hogar.
+                    Con el paso del tiempo, la historia del Jichi se convirtió en una de las leyendas más importantes del oriente boliviano, recordando a todos la importancia de cuidar el agua y respetar la naturaleza.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-jichi')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-mojon" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Mojon Con Cara</h2>
+            <div class="scroll-texto">
+                <p>
+                    El Mojón con Cara 
+                    La leyenda del Mojón con Cara es una de las historias tradicionales más conocidas del folclore de Santa Cruz de la Sierra. Esta narración ha sido transmitida de generación en generación y forma parte de los relatos que explican sucesos misteriosos ocurridos en antiguos caminos y campos de la región.
+                    La Historia
+                    Hace muchos años, cuando la ciudad de Santa Cruz era todavía pequeña y estaba rodeada de montes, caminos de tierra y extensas haciendas, existían en los caminos rurales unas piedras grandes llamadas mojones. Estas piedras servían para marcar los límites de terrenos o indicar la dirección de los caminos.
+                    Según cuenta la leyenda, en uno de esos caminos solitarios había un mojón muy antiguo que tenía una forma extraña. Con el paso del tiempo, los pobladores comenzaron a notar que la piedra parecía tener la forma de un rostro humano. Sus hendiduras parecían ojos, una nariz y una boca que se dibujaban en la superficie de la roca.
+                    Al principio, las personas pensaron que era simplemente una coincidencia de la naturaleza. Sin embargo, comenzaron a circular historias entre los viajeros y campesinos que pasaban por ese lugar. Algunos afirmaban que, al pasar por la noche, sentían que el mojón los observaba. Otros decían que, cuando la luna iluminaba la piedra, el rostro parecía volverse más visible y aterrador.
+                    Con el tiempo, surgieron relatos aún más inquietantes. Algunos vecinos aseguraban que habían escuchado susurros extraños cerca del mojón o que, al mirarlo fijamente, sentían un escalofrío profundo. Incluso se decía que quien se burlaba de la piedra o la insultaba podía sufrir mala suerte o perderse en el monte.
+                    Los más ancianos del lugar explicaban que el mojón podría estar relacionado con un espíritu antiguo que habitaba en los caminos. Otros decían que era el castigo de un hombre que en vida había sido malvado y que, después de morir, quedó atrapado en la piedra como advertencia para los demás.
+                    Por esta razón, muchos viajeros preferían evitar pasar por ese lugar durante la noche. Si no tenían otra opción, caminaban rápidamente y sin mirar directamente al mojón, por miedo a encontrarse con aquel rostro silencioso que parecía vigilarlos desde la oscuridad.
+                    Significado de la leyenda
+                    La historia del Mojón con Cara forma parte de las leyendas tradicionales que buscan explicar los misterios de la naturaleza y enseñar respeto por los lugares antiguos y por lo desconocido. También refleja la imaginación y la tradición oral del pueblo cruceño, donde los caminos, la selva y la noche han inspirado numerosas historias llenas de misterio.
+                    Hoy en día, esta leyenda sigue siendo contada en familias, escuelas y reuniones culturales como una muestra del rico patrimonio narrativo del oriente boliviano.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-mojon')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-rostro" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Rostro</h2>
+            <div class="scroll-texto">
+                <p>
+                    El Rostro 
+                    La leyenda de El Rostro es uno de los relatos misteriosos que forman parte de las tradiciones orales del oriente boliviano, especialmente en la región de Santa Cruz de la Sierra. Como muchas historias antiguas del lugar, esta leyenda se transmitió durante años entre familias, viajeros y pobladores del campo.
+                    La Historia
+                    Hace muchos años, cuando los caminos de Santa Cruz estaban rodeados por montes espesos y la iluminación era escasa durante la noche, existía una casa abandonada en las afueras de la ciudad. Los vecinos decían que en ese lugar ocurrían cosas extrañas desde hacía mucho tiempo.
+                    La historia comenzó cuando algunas personas que pasaban por el lugar aseguraban haber visto un rostro aparecer en una de las ventanas de la vieja casa. Al principio pensaron que se trataba de algún reflejo o de la imaginación provocada por la oscuridad. Sin embargo, con el paso de los días más personas comenzaron a afirmar que también habían visto aquella misteriosa cara.
+                    El rostro parecía surgir lentamente entre las sombras. Tenía una expresión seria y silenciosa, como si estuviera observando a quienes pasaban por el camino. Lo más extraño era que no se veía el cuerpo de ninguna persona, solamente aquella cara pálida que aparecía por unos instantes y luego desaparecía nuevamente.
+                    Algunos vecinos decían que el rostro pertenecía al espíritu de una persona que había vivido en esa casa muchos años atrás. Según el relato de los ancianos del lugar, el antiguo dueño de la vivienda había muerto en circunstancias trágicas, y desde entonces su espíritu permanecía en el lugar.
+                    Otros afirmaban que el rostro aparecía solamente durante ciertas noches, especialmente cuando la luna iluminaba directamente las ventanas de la casa abandonada. Muchos viajeros, al escuchar estas historias, preferían evitar pasar por ese camino cuando caía la noche.
+                    Con el tiempo, la casa terminó siendo conocida entre los pobladores como “la casa del rostro”, y la historia se convirtió en una advertencia para los más curiosos que intentaban acercarse demasiado al lugar.
+                    Significado de la leyenda
+                    La leyenda de El Rostro refleja el misterio que rodea a muchos lugares antiguos y abandonados. También forma parte de las historias tradicionales que se cuentan para explicar fenómenos inexplicables y mantener viva la tradición oral de la región.
+                    Aunque hoy en día la ciudad ha crecido y muchas de aquellas casas antiguas han desaparecido, la historia de El Rostro continúa siendo recordada como uno de los relatos más inquietantes del folclore de Santa Cruz.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-rostro')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-silbaco" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Silbaco</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda del Silbaco
+                    Hace muchos años, cuando los caminos eran de tierra y los montes rodeaban los pueblos de Santa Cruz, la gente contaba que por las noches se escuchaba un silbido extraño que venía desde el monte. No era el canto de un pájaro ni el sonido del viento. Era un silbido largo, triste y escalofriante.
+                    Los ancianos decían que ese sonido pertenecía al Silbaco, un espíritu que vagaba por los caminos oscuros.
+                    Cuenta la historia que el Silbaco fue alguna vez un hombre muy malo y desobediente. Vivía con su familia y era conocido por su mal carácter. Un día, lleno de rabia y sin pensar en las consecuencias, cometió un terrible crimen contra su propio padre. Cuando su madre descubrió lo que había hecho, lo maldijo con todo su dolor y tristeza.
+                    La maldición fue terrible: el hombre quedó condenado a vagar eternamente por los montes y caminos, sin descanso ni paz. Desde entonces su espíritu recorre las noches silbando. Su silbido se escucha a lo lejos, como si estuviera muy distante, pero quienes lo han oído dicen que cuando el sonido parece lejano es porque en realidad está muy cerca.
+                    Muchas personas del campo cuentan que en las madrugadas silenciosas se oye el silbido entre los árboles. Los perros comienzan a aullar, el viento se vuelve frío y el ambiente se llena de un extraño miedo.
+                    Los más viejos aconsejan que si alguien escucha el silbido del Silbaco no debe salir de su casa ni responder al sonido. Dicen que es mejor rezar o quedarse en silencio hasta que el ruido desaparezca en el monte.
+                    Hasta hoy, en algunos pueblos y comunidades cerca del bosque, hay quienes aseguran haber escuchado aquel silbido misterioso en la noche. Y cuando eso ocurre, recuerdan la antigua advertencia:
+                    “Si escuchás al Silbaco silbar, quedate quieto… porque puede estar más cerca de lo que pensás.”
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-silbaco')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-casa" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Casa Santa</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda de la Casa Santa
+                    En la antigua Santa Cruz de la Sierra, cuando la ciudad todavía tenía calles de tierra, casas de adobe y faroles que alumbraban las noches, existía una casa muy conocida por los vecinos. La gente la llamaba La Casa Santa.
+                    Era una vivienda grande y antigua donde vivía una mujer muy devota. Todos en el barrio la conocían por su profunda fe. Pasaba gran parte del día rezando, ayudando a los pobres y cuidando a los enfermos. Dentro de su casa tenía muchas imágenes religiosas, velas encendidas y un pequeño altar donde cada noche oraba.
+                    Con el tiempo, la casa comenzó a hacerse famosa porque muchas personas decían que allí ocurrían cosas extrañas, pero buenas. Algunos vecinos afirmaban que cuando entraban a la casa sentían una gran paz, como si el lugar estuviera protegido por algo sagrado.
+                    También se decía que en las noches se veían luces suaves dentro de la casa, como si las velas se encendieran solas. Otros contaban que cuando alguien estaba enfermo y visitaba a la mujer para pedir oración, muchas veces mejoraba después.
+                    Con los años, la mujer murió y la casa quedó sola. Sin embargo, los vecinos seguían hablando de cosas misteriosas. Algunos aseguraban que al pasar por la casa en silencio podían escuchar rezos suaves o sentir un ambiente muy tranquilo, como si la fe de aquella mujer todavía permaneciera allí.
+                    Por esa razón la gente empezó a llamarla “La Casa Santa”, porque creían que el lugar había quedado bendecido por las oraciones y la vida bondadosa de quien había vivido allí.
+                    Hasta hoy, esta historia forma parte de los cuentos y leyendas tradicionales de Santa Cruz, recordando que las acciones buenas y la fe pueden dejar una huella tan fuerte que incluso los lugares parecen conservar su espíritu.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-casa')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-toborochi" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Toborochi</h2>
+            <div class="scroll-texto">
+                <p>
+                    La leyenda del Toborochi
+                    En los bosques del oriente de Santa Cruz de la Sierra crece un árbol muy especial llamado Toborochi. Su tronco es grande y ancho, y en ciertas épocas del año se llena de hermosas flores rosadas o blancas. Pero según las antiguas historias del lugar, ese árbol tiene un origen muy triste.
+                    Hace muchísimo tiempo, cuando los pueblos indígenas vivían en paz con la naturaleza, existía una joven muy hermosa llamada Flor del Cielo. Todos en su pueblo admiraban su bondad y su belleza.
+                    Un día llegó a la región un guerrero extraño y poderoso. Era fuerte y valiente, pero también muy orgulloso. Cuando vio a la joven, quedó enamorado de ella y quiso que fuera su esposa. Sin embargo, la muchacha no aceptó, porque no confiaba en él.
+                    El guerrero no aceptó el rechazo y comenzó a perseguirla por el bosque. La joven, asustada, corrió entre los árboles buscando un lugar donde esconderse. Mientras huía, pidió ayuda a los espíritus de la naturaleza para que la protegieran.
+                    Los espíritus escucharon su súplica y decidieron salvarla transformándola en un árbol para que el guerrero nunca pudiera encontrarla. Así fue como la joven se convirtió en el primer toborochi.
+                    Su tronco ancho representa el lugar donde su corazón quedó protegido, y sus hermosas flores recuerdan la belleza que tenía cuando era humana. Incluso hoy, cuando el árbol florece, las personas dicen que es como si la joven siguiera mostrando su belleza al mundo.
+                    Desde entonces, el toborochi se convirtió en un árbol muy querido y respetado en la región. Para muchos habitantes del oriente boliviano, no es solo un árbol, sino un símbolo de protección, naturaleza y de las antiguas historias del monte.
+                    Por eso, cada vez que alguien ve un toborochi florecido en los campos de Santa Cruz, recuerda la leyenda de la joven que fue protegida por la naturaleza y transformada en un árbol para vivir eternamente en el bosque.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-toborochi')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-carreton" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>EL Carreton De La Otra Vida</h2>
+            <div class="scroll-texto">
+                <p>
+                    La Leyenda Del La Siete Calles
+                    Hace muchos años, cuando Santa Cruz era todavía una pequeña ciudad colonial, existía un lugar en el centro donde siete calles se cruzaban formando un punto extraño y confuso. A ese lugar la gente comenzó a llamarlo Las Siete Calles.
+                    En esa zona vivían muchas familias antiguas, y durante el día era un lugar lleno de comercio, caballos y carretas. Pero cuando caía la noche, todo cambiaba.
+                    Los vecinos decían que ese lugar tenía algo misterioso.
+                    Una de las historias más contadas habla de un hombre que volvía tarde a su casa después de una fiesta. Al llegar a Las Siete Calles, empezó a caminar para cruzarlas, pero algo extraño ocurrió: por más que caminaba, siempre terminaba regresando al mismo lugar.
+                    Confundido, intentó tomar otra calle… pero otra vez volvía al mismo punto.
+                    De pronto escuchó pasos detrás de él. Cuando volteó, vio una figura oscura parada en medio de la calle. La figura no tenía rostro claro, solo una sombra que parecía mirarlo.
+                    El hombre corrió asustado hasta salir de aquel lugar.
+                    Al día siguiente contó lo que había vivido y otros vecinos dijeron que no era el único. Muchos aseguraban que en ese cruce aparecían sombras, ruidos o presencias extrañas durante la noche.
+                    Algunos creían que era un sitio donde se aparecían espíritus de tiempos antiguos, mientras que otros decían que el lugar estaba embrujado porque allí habían ocurrido peleas y muertes muchos años atrás.
+                    Por eso, durante mucho tiempo, la gente evitaba pasar sola por Las Siete Calles cuando ya era de noche.
+                    Hasta hoy, ese lugar sigue siendo uno de los puntos más famosos del centro de la ciudad, y muchos dicen que todavía guarda historias y misterios del pasado.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-carreton')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-poncho" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Poncho Rojo Del Diablo</h2>
+            <div class="scroll-texto">
+                <p>
+                    Hace muchos años, cuando Santa Cruz de la Sierra era todavía una ciudad pequeña rodeada de caminos de tierra, monte espeso y haciendas lejanas, los habitantes del lugar hablaban con miedo de una extraña aparición que se veía algunas noches.
+                    Decían que en los caminos solitarios, especialmente cuando la luna estaba alta o cuando el viento soplaba fuerte, podía aparecer un hombre misterioso vestido con un poncho rojo muy brillante.
+                    Muchos lo habían visto, pero pocos se atrevían a acercarse.
+                    Una noche, un joven campesino regresaba caminando a su casa después de visitar a unos amigos en el pueblo. El camino estaba oscuro y silencioso, y apenas podía ver gracias a la luz de la luna.
+                    Mientras avanzaba, vio a lo lejos la figura de un hombre parado junto al camino.
+                    El extraño llevaba un sombrero oscuro y un poncho rojo que brillaba intensamente, como si la tela tuviera fuego en su interior.
+                    El joven pensó que se trataba de otro viajero y decidió acercarse.
+                    —Buenas noches —saludó con respeto.
+                    El hombre tardó unos segundos en responder.
+                    —Buenas noches —dijo finalmente con una voz profunda y extraña.
+                    El joven notó algo raro. A pesar del viento, el poncho del hombre parecía moverse de una forma diferente, como si tuviera vida propia.
+                    Mientras conversaban, el joven intentó mirar su rostro, pero la sombra del sombrero lo ocultaba casi por completo.
+                    De pronto, el extraño dio un paso hacia adelante.
+                    En ese momento el joven vio algo que le heló la sangre: los pies del hombre no eran pies humanos.
+                    Eran pezuñas.
+                    El joven retrocedió lleno de terror. Entonces el viento sopló con fuerza y el poncho rojo se abrió como una gran sombra.
+                    Algunos dicen que en ese instante el extraño soltó una risa terrible.
+                    El joven entendió inmediatamente lo que estaba viendo: era el mismo diablo disfrazado con su poncho rojo.
+                    Sin decir una palabra más, el muchacho salió corriendo con todas sus fuerzas hasta llegar al pueblo.
+                    Cuando contó lo ocurrido, muchos vecinos dijeron que no era la primera vez que alguien hablaba de ese extraño personaje.
+                    Durante años, varios viajeros aseguraron haber visto al hombre del poncho rojo caminando por los caminos solitarios durante la noche.
+                    Algunos decían que el diablo se aparecía así para asustar a los viajeros, mientras que otros creían que lo hacía para tentar a las personas y llevarse sus almas.
+                    Desde entonces, en los pueblos del oriente se cuenta esta historia para advertir a los jóvenes que no deben caminar solos por los caminos oscuros.
+                    Porque si alguna noche ven a un hombre desconocido con un poncho rojo brillante parado en medio del camino, lo mejor es no acercarse…
+                    ya que podría ser el mismísimo diablo esperando a su próxima víctima.. 
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-poncho')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-curiosa" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Curiosa</h2>
+            <div class="scroll-texto">
+                <p>
+                    Hace muchos años, cuando Santa Cruz era una ciudad tranquila de calles angostas y casas de adobe con grandes patios, vivía en el pueblo una mujer conocida por todos como la Curiosa.
+                    La llamaban así porque tenía un gran defecto: quería saberlo todo.
+                    Siempre preguntaba sobre la vida de los demás, escuchaba conversaciones ajenas y se metía en asuntos que no le correspondían. Si veía una puerta entreabierta, trataba de mirar dentro. Si escuchaba a alguien hablar en secreto, intentaba acercarse para oír mejor.
+                    Los vecinos comenzaron a molestarse con su comportamiento, pero ella no cambiaba.
+                    Un día, una vecina le advirtió:
+                    —Ten cuidado con tu curiosidad. A veces querer saber demasiado puede traer problemas.
+                    Pero la Curiosa se rió y siguió con sus costumbres.
+                    Una noche, cuando el pueblo ya estaba en silencio y las calles quedaban iluminadas apenas por algunos faroles, la mujer escuchó voces extrañas que venían desde una casa cercana.
+                    Las voces hablaban en voz baja, como si guardaran un secreto importante.
+                    La curiosidad pudo más que ella.
+                    Se acercó lentamente a la casa y trató de escuchar mejor. Como la puerta estaba un poco abierta, decidió mirar por una pequeña rendija.
+                    Dentro de la casa vio algo que la dejó paralizada.
+                    Alrededor de una mesa se encontraban varias figuras oscuras que parecían no ser completamente humanas. Sus rostros estaban ocultos por sombras y hablaban en un idioma extraño.
+                    En el centro de la mesa había una luz roja que iluminaba la habitación.
+                    De pronto, una de las figuras levantó la cabeza lentamente y miró hacia la puerta.
+                    —Hay alguien escuchando —dijo con una voz grave.
+                    La mujer sintió un miedo terrible y trató de alejarse, pero en ese momento la puerta se abrió de golpe.
+                    Las figuras se levantaron y la miraron fijamente.
+                    Cuentan que la Curiosa salió corriendo llena de terror por las calles oscuras del pueblo hasta llegar a su casa.
+                    Desde ese día nunca volvió a ser la misma.
+                    Algunos vecinos decían que había perdido la alegría y que ya no hablaba con nadie. Otros afirmaban que por las noches se despertaba gritando, recordando lo que había visto aquella noche.
+                    Con el tiempo, la historia se convirtió en una advertencia para todos en el pueblo.
+                    Decían que la curiosidad excesiva puede llevar a descubrir cosas que es mejor no saber.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-curiosa')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-guitarrista" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Guitarrista Y El Diablo</h2>
+            <div class="scroll-texto">
+                <p>
+                    Hace muchos años, cuando Santa Cruz era una ciudad tranquila de calles angostas y casas de adobe con grandes patios, vivía en el pueblo una mujer conocida por todos como la Curiosa.
+                    La llamaban así porque tenía un gran defecto: quería saberlo todo.
+                    Siempre preguntaba sobre la vida de los demás, escuchaba conversaciones ajenas y se metía en asuntos que no le correspondían. Si veía una puerta entreabierta, trataba de mirar dentro. Si escuchaba a alguien hablar en secreto, intentaba acercarse para oír mejor.
+                    Los vecinos comenzaron a molestarse con su comportamiento, pero ella no cambiaba.
+                    Un día, una vecina le advirtió:
+                    —Ten cuidado con tu curiosidad. A veces querer saber demasiado puede traer problemas.
+                    Pero la Curiosa se rió y siguió con sus costumbres.
+                    Una noche, cuando el pueblo ya estaba en silencio y las calles quedaban iluminadas apenas por algunos faroles, la mujer escuchó voces extrañas que venían desde una casa cercana.
+                    Las voces hablaban en voz baja, como si guardaran un secreto importante.
+                    La curiosidad pudo más que ella.
+                    Se acercó lentamente a la casa y trató de escuchar mejor. Como la puerta estaba un poco abierta, decidió mirar por una pequeña rendija.
+                    Dentro de la casa vio algo que la dejó paralizada.
+                    Alrededor de una mesa se encontraban varias figuras oscuras que parecían no ser completamente humanas. Sus rostros estaban ocultos por sombras y hablaban en un idioma extraño.
+                    En el centro de la mesa había una luz roja que iluminaba la habitación.
+                    De pronto, una de las figuras levantó la cabeza lentamente y miró hacia la puerta.
+                    —Hay alguien escuchando —dijo con una voz grave.
+                    La mujer sintió un miedo terrible y trató de alejarse, pero en ese momento la puerta se abrió de golpe.
+                    Las figuras se levantaron y la miraron fijamente.
+                    Cuentan que la Curiosa salió corriendo llena de terror por las calles oscuras del pueblo hasta llegar a su casa.
+                    Desde ese día nunca volvió a ser la misma.
+                    Algunos vecinos decían que había perdido la alegría y que ya no hablaba con nadie. Otros afirmaban que por las noches se despertaba gritando, recordando lo que había visto aquella noche.
+                    Con el tiempo, la historia se convirtió en una advertencia para todos en el pueblo.
+                    Decían que la curiosidad excesiva puede llevar a descubrir cosas que es mejor no saber.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-guitarrista')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-quilaquila" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Duende de Quilaquila</h2>
+            <div class="scroll-texto">
+                <p>
+                    El Duende de Quilaquila
+                    Hace muchos años, en un pequeño pueblo llamado Quilaquila, cerca de La Paz, los habitantes contaban historias sobre un misterioso duende que aparecía durante la noche. Decían que era una criatura pequeña, con un gran sombrero y ojos brillantes que se movía rápidamente entre los árboles y las sombras.
+                    Los campesinos afirmaban que cuando caminaban por los senderos del campo al anochecer, podían escuchar risas suaves o silbidos extraños. Algunos aseguraban haber visto al duende correr entre los arbustos o esconderse detrás de las rocas. Aunque muchos pensaban que solo era una historia para asustar a los niños, otros estaban seguros de que realmente existía.
+                    Según la leyenda, el duende era muy travieso. A veces escondía herramientas de los agricultores, movía objetos de lugar o confundía a los viajeros para que se perdieran en los caminos. Sin embargo, también se decía que protegía la naturaleza y castigaba a quienes dañaban los árboles o maltrataban a los animales.
+                    Por esa razón, los habitantes del pueblo aprendieron a respetar el bosque y a no caminar solos por la noche, porque temían encontrarse con el misterioso duende de Quilaquila.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-quilaquila')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-chola" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Chola Descalza</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta leyenda es un clásico de los barrios antiguos de La Paz (como San Sebastián o la calle Jaén). Se dice que es un ánima en pena que se aparece en las madrugadas frías.
+                    La Aparición: Los testigos suelen ser hombres que regresan a casa tarde después de una noche de fiesta. Ven a una mujer de espaldas, con una elegancia impresionante, luciendo una manta de seda fina y una pollera impecable que brilla bajo los faroles.
+                    El Detalle Escalofríante: Lo que llama la atención es que, a pesar de la elegancia de su vestimenta, la mujer camina totalmente descalza sobre las piedras frías de la calle, sin emitir sonido alguno.
+                    El Encuentro: Los hombres, cautivados por su figura, intentan alcanzarla para verle el rostro. La mujer los guía por callejones estrechos y empinados. Cuando finalmente el hombre logra ponerse frente a ella o tocarle el hombro, ella se da la vuelta revelando que no tiene rostro o que es una calavera.
+                    El desenlace: Se dice que quienes la ven quedan "khariados" (enfermos del susto) o pierden el habla por varios días. La leyenda sirve como una advertencia moral sobre los peligros de la noche y la infidelidad.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-chola')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-ekeko" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Ekeko Dios de la Abundancia</h2>
+            <div class="scroll-texto">
+                <p>
+                    A diferencia de la anterior, esta es una historia de fortuna y supervivencia que dio origen a la famosa Feria de la Alasita.
+                    El Origen: La leyenda cuenta que durante el cerco a La Paz en 1781, la ciudad moría de hambre. Una joven llamada Paulita Tintaya tenía un pequeño ídolo de barro que le había regalado su enamorado, Isidro Choquehuanca.
+                    El Milagro: Isidro, que estaba fuera del cerco, lograba entrar a la ciudad secretamente y dejaba comida (charque, maíz y k'ispiña) frente a la estatuilla en la casa de Paulita. Gracias a esto, Paulita y sus patrones sobrevivieron a la hambruna.
+                    La Tradición: Al terminar el cerco, se atribuyó la salvación al "Ekeko". El gobernador de ese entonces, Sebastián Segurola, oficializó la fiesta en honor a este hombrecito cargado de bienes.
+                    Hoy en día: El Ekeko es un personaje bajito y regordete. Según la tradición, debes comprarle "miniatuaras" de lo que deseas (dinero, casas, comida) el 24 de enero a mediodía, y no olvides ponerle un cigarrillo encendido en la boca cada viernes para que te cumpla los deseos.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-ekeko')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-vueltas" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Calle de las Siete Vueltas</h2>
+            <div class="scroll-texto">
+                <p>
+                    Cuenta la tradición que en una de las estrechas y laberínticas calles coloniales de Potosí, un joven caballero español se enamoró de una hermosa mujer potosina. Sin embargo, el padre de la joven se oponía rotundamente a la relación.
+                    Los amantes solían verse a escondidas en una calle que tiene siete curvas cerradas. Una noche, el padre descubrió el encuentro y, cegado por la ira, persiguió al joven con una espada. En la séptima vuelta, el caballero desapareció misteriosamente como si se lo hubiera tragado la tierra, dejando tras de sí solo el eco de sus pasos. Desde entonces, se dice que en las noches de luna se escucha el galope de un caballo y el roce de una capa por las siete vueltas de la calle.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-vueltas')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-cerro" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Tío del Cerro Rico</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta es la leyenda más viva de Potosí. El Tío es el guardián de las profundidades de la montaña y el soberano del inframundo minero. Se dice que es un ser con cuernos y ojos de cristal que habita en los socavones.
+                    Los mineros le rinden culto entregándole ofrendas de coca, cigarrillos y alcohol de 96 grados (la famosa "ch'alla") para pedirle protección contra los derrumbes y, sobre todo, para que les permita encontrar vetas ricas de plata. Es una figura de respeto y temor; si se le descuida, se cree que puede "cobrarse" con la vida de los trabajadores.
+                    Por esa razón, los habitantes del pueblo aprendieron a respetar el bosque y a no caminar solos por la noche, porque temían encontrarse con el misterioso duende de Quilaquila.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-cerro')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-quijarro" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>los Títulos de Nobleza Calle Quijarro</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta historia se desarrolla en la famosa Calle Quijarro, conocida por ser una de las más estrechas y sinuosas de la ciudad. Cuenta la leyenda que un joven criollo, profundamente enamorado de la hija de un orgulloso Marqués español, solicitó su mano en matrimonio. El Marqués, despreciándolo por no tener un linaje europeo "puro", le puso una condición imposible: solo le daría la mano de su hija si lograba obtener un título de nobleza firmado por el mismísimo Rey de España en menos de un año.
+                    El joven partió hacia el puerto, pero en el camino ayudó a un anciano que resultó ser un emisario real en apuros. En agradecimiento, y tras conocer su historia, el emisario intercedió por él. Justo el día en que vencía el plazo, el joven regresó a Potosí con los documentos sellados. Sin embargo, al llegar a la Calle Quijarro, vio salir un cortejo fúnebre: la joven había muerto de tristeza pensando que él jamás volvería. Se dice que, desde entonces, el alma del joven deambula por esa calle sosteniendo los pergaminos que llegaron demasiado tarde.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-quijarro')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-urkupiña" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Virgen de Urkupiña Quillacollo</h2>
+            <div class="scroll-texto">
+                <p>
+                    Hace mucho tiempo, en las laderas del cerro de Cota, en Quillacollo, vivía una pequeña pastorcita de familia muy humilde. Cada día, mientras sus ovejas pastaban, una hermosa señora con un niño en brazos aparecía de la nada. No era una desconocida para la niña; hablaban en quechua, jugaban y la señora le enseñaba lecciones de bondad.
+                    Extrañados por las constantes demoras de la niña, sus padres le preguntaron con quién pasaba tanto tiempo. "Con la Mamita y su hijito", respondió ella. Incrédulos, los padres y algunos vecinos la siguieron un día de agosto. Al llegar a la falda del cerro, la niña corrió cuesta arriba señalando una imagen celestial que comenzaba a ascender hacia el cielo. "¡Ork'hupiña, Ork'hupiña!" (¡Ya está en el cerro!), gritaba con emoción. Al alcanzar el lugar, solo encontraron una imagen tallada en piedra de la Virgen, que desde entonces se convirtió en la protectora de la salud y la abundancia para todo el valle cochabambino.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-urkupiña')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-nieve" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Guardián de Nieve La Leyenda del Tunari</h2>
+            <div class="scroll-texto">
+                <p>
+                    Cuenta la leyenda que, antes de que el Tunari fuera la montaña más alta del valle, era un joven y valiente guerrero de las tierras altas. Él se enamoró perdidamente de una doncella de los valles, cuyo nombre se perdió en el viento, pero cuya belleza era comparable a las flores de la primavera cochabambina. Su amor era un puente entre dos mundos, pero las guerras entre sus tribus hicieron que su unión fuera imposible.
+                    Tras una batalla final donde ambos perdieron la esperanza de estar juntos en vida, los dioses, conmovidos por un amor tan puro que sobrevivió al odio, decidieron unirlos para la eternidad. Al guerrero lo convirtieron en el imponente Monte Tunari, y a ella en la suave serranía que lo rodea. Se dice que la nieve que cubre la cima del Tunari no es frío, sino el cabello canoso del guerrero que ha envejecido cuidando el sueño de su amada, protegiendo con su sombra fresca a todos los habitantes del valle.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-nieve')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-susurro" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Susurro de las Ruedas El Carretón de la Otra Vida</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta historia se desarrolla en la famosa Calle Quijarro, conocida por ser una de las más estrechas y sinuosas de la ciudad. Cuenta la leyenda que un joven criollo, profundamente enamorado de la hija de un orgulloso Marqués español, solicitó su mano en matrimonio. El Marqués, despreciándolo por no tener un linaje europeo "puro", le puso una condición imposible: solo le daría la mano de su hija si lograba obtener un título de nobleza firmado por el mismísimo Rey de España en menos de un año.
+                    El joven partió hacia el puerto, pero en el camino ayudó a un anciano que resultó ser un emisario real en apuros. En agradecimiento, y tras conocer su historia, el emisario intercedió por él. Justo el día en que vencía el plazo, el joven regresó a Potosí con los documentos sellados. Sin embargo, al llegar a la Calle Quijarro, vio salir un cortejo fúnebre: la joven había muerto de tristeza pensando que él jamás volvería. Se dice que, desde entonces, el alma del joven deambula por esa calle sosteniendo los pergaminos que llegaron demasiado tarde.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-susurro')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-moto" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Moto Méndez y el Tapado de la Victoriaa</h2>
+            <div class="scroll-texto">
+                <p>
+                    Eustaquio Méndez, conocido como "El Moto", es el héroe máximo de Tarija, pero su figura ha trascendido la historia para convertirse en leyenda. Se cuenta que, tras las batallas por la independencia en los campos de La Tablada, el Moto Méndez escondió un fabuloso tesoro —un "tapado"— consistente en monedas de oro, joyas y objetos sagrados rescatados de los saqueos realistas.
+                    La leyenda dice que este tesoro fue enterrado en una zona secreta de la Cuesta del Gallo, bajo la sombra de un churqui centenario. Muchos buscadores de tesoros han intentado encontrarlo, pero cuentan los campesinos que el espíritu del Moto Méndez lo vigila montado en su caballo blanco. Aquellos que se acercan con codicia escuchan el galope de un caballo invisible y el sonido de espuelas que los alejan del lugar. Se dice que el tesoro solo se revelará ante alguien que tenga un corazón tan noble y patriota como el del propio caudillo chapaco, y que el dinero deberá usarse únicamente para el bien del pueblo tarijeño.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-moto')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-quebrada" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Mozo y la Quebrada del Infiernillo</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta es una de las leyendas más aterradoras que se cuentan en las zonas rurales de Tarija. El "Infiernillo" es una quebrada profunda y oscura donde el viento sopla con un silbido extraño. La historia habla de un mozo (un joven) muy apuesto y soberbio, famoso por ser un excelente jinete y por su habilidad con la guitarra, pero también por su arrogancia y falta de fe.
+                    Una noche de tormenta, el mozo apostó en una pulpería que era capaz de cruzar la quebrada del Infiernillo a medianoche, desafiando a cualquier espíritu que allí habitara. Mientras galopaba entre los rayos, se le apareció un jinete vestido completamente de negro sobre un corcel cuyos ojos echaban chispas. El misterioso hombre lo retó a una carrera: si el mozo ganaba, obtendría riquezas; si perdía, su alma pertenecería a la quebrada. Al llegar al borde del abismo, el joven se dio cuenta de que su rival no tocaba el suelo. Presa del pánico, invocó a la Virgen de Chaguaya. El jinete negro desapareció con una explosión de azufre, pero el mozo quedó mudo de por vida. Desde entonces, los jinetes tarijeños se persignan antes de pasar por allí, recordando que la soberbia tiene un precio muy alto.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-quebrada')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-niña" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>La Niña y el Milagro de la Virgen de Chaguaya</h2>
+            <div class="scroll-texto">
+                <p>
+                    La historia de la patrona de Tarija es una de las más dulces y espirituales. Cuenta la tradición que, a mediados del siglo XVIII, una pareja de pastores caminaba por las cercanías del pueblo de Chaguaya al anochecer. De pronto, se vieron sorprendidos por una luz intensísima que bajaba del cielo y se posaba sobre un árbol de molle.
+                    Al acercarse, descubrieron una pequeña imagen de la Virgen María que irradiaba una paz infinita. Con mucho respeto, la llevaron a su casa para protegerla, pero al día siguiente, la imagen había desaparecido. La encontraron nuevamente en el mismo árbol de molle. Este suceso se repitió varias veces, hasta que el pueblo comprendió que la "Mamita de Chaguaya" quería que se le construyera su templo en ese lugar exacto para estar cerca de sus hijos campesinos. La leyenda creció con los años, narrando cómo la Virgen curaba a enfermos terminales y devolvía la vista a los ciegos que llegaban caminando desde la ciudad de Tarija en peregrinación. Hoy en día, la caminata de casi 60 kilómetros es un símbolo de fe que une a jóvenes y adultos en una promesa de amor a su protectora.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-niña')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-gigante" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Mapinguarí: El Gigante de la Selva</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta es una de las leyendas más aterradoras que comparten los cazadores y siringueros (recolectores de caucho) en las profundidades del Beni y Pando. Se describe al Mapinguarí como una criatura gigantesca, similar a un perezoso enorme de pelaje rojizo y grueso, capaz de resistir flechas y balas. Lo más perturbador de su apariencia es que tiene un solo ojo en la frente y una enorme boca llena de colmillos en el centro de su abdomen.
+                    Dice la historia que el Mapinguarí vaga por la selva emitiendo un grito humano desgarrador que confunde a los cazadores. Cuando alguien responde al grito pensando que es un compañero perdido, el monstruo lo rastrea. No ataca por hambre, sino para castigar a quienes matan animales por diversión o dañan los árboles milenarios. Su rastro es fácil de identificar porque deja huellas circulares invertidas, lo que hace que sea imposible saber si se aleja o se acerca. Los pocos que aseguran haber sobrevivido a un encuentro dicen que el único punto débil de este titán es su ombligo, pero acercarse tanto suele significar una muerte segura bajo sus garras de hierro.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-gigante')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-delfin" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Delfín Rosado (El Boto)</h2>
+            <div class="scroll-texto">
+                <p>
+                    Esta es, sin duda, la leyenda más romántica y misteriosa de la Amazonía boliviana. Se cuenta que el delfín rosado que habita en los ríos Iténez y Mamoré tiene la capacidad de transformarse en un hombre extremadamente apuesto durante las noches de fiesta en los pueblos ribereños. El "Boto" se viste impecablemente de blanco y siempre lleva un sombrero de paja para ocultar el orificio respiratorio que conserva en la parte superior de su cabeza.
+                    La leyenda narra cómo este caballero desconocido llega a los bailes, encanta a la mujer más hermosa de la celebración con su conversación y su elegancia, y la invita a pasear por la orilla del río bajo la luz de la luna. Al amanecer, antes de que el primer rayo de sol toque la tierra, el joven debe regresar al agua. Si la mujer se deja seducir por completo, él se la lleva a su reino subacuático, una ciudad de cristal debajo del río donde no existe el tiempo. Muchos padres en el Beni todavía advierten a las jóvenes que desconfíen de los forasteros demasiado encantadores que llegan a las fiestas y se niegan a quitarse el sombrero, no sea que terminen viviendo para siempre en las profundidades del Mamoré.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-delfin')">Finalizar Lectura</button>
+        </div>
+    </div>
+    <div id="texto-guardian1" class="contenido-interno">
+        <div class="tarjeta-lectura">
+            <h2>El Jichi: El Guardián de las Aguas</h2>
+            <div class="scroll-texto">
+                <p>
+                    La historia de la patrona de Tarija es una de las más dulces y espirituales. Cuenta la tradición que, a mediados del siglo XVIII, una pareja de pastores caminaba por las cercanías del pueblo de Chaguaya al anochecer. De pronto, se vieron sorprendidos por una luz intensísima que bajaba del cielo y se posaba sobre un árbol de molle.
+                    Al acercarse, descubrieron una pequeña imagen de la Virgen María que irradiaba una paz infinita. Con mucho respeto, la llevaron a su casa para protegerla, pero al día siguiente, la imagen había desaparecido. La encontraron nuevamente en el mismo árbol de molle. Este suceso se repitió varias veces, hasta que el pueblo comprendió que la "Mamita de Chaguaya" quería que se le construyera su templo en ese lugar exacto para estar cerca de sus hijos campesinos. La leyenda creció con los años, narrando cómo la Virgen curaba a enfermos terminales y devolvía la vista a los ciegos que llegaban caminando desde la ciudad de Tarija en peregrinación. Hoy en día, la caminata de casi 60 kilómetros es un símbolo de fe que une a jóvenes y adultos en una promesa de amor a su protectora.
+                </p>
+            </div>
+            <button class="btn-cerrar-historia" onclick="toggleLeyenda('texto-guardian1')">Finalizar Lectura</button>
+        </div>
+    </div>
+
+
+    <footer class="footer-elegante">
+        <p>© 2026 Proyecto Cultural - Libro Digital de Leyendas Bolivianas</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
